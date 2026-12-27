@@ -48,7 +48,7 @@ These API routes remain for backend validation and integration testing. The publ
 
 ## Deployment
 
-- **Frontend:** https://chandanlabs.github.io/submitready-aws/ (GitHub Pages; static files in `web/`).
+- **Frontend URL:** https://chandanlabs.github.io/submitready-aws/ (GitHub Pages target; becomes publicly available after Pages is enabled in repository settings and the Actions workflow succeeds).
 - **Backend:** https://submitready-8i34.onrender.com (Render Spring Boot API).
 - **Health endpoint:** https://submitready-8i34.onrender.com/api/health.
 - GitHub Actions deploys `web/` on pushes to `main` that change frontend files. Enable GitHub Pages once in repository Settings → Pages → Build and deployment → Source → **GitHub Actions**, then run the workflow.
