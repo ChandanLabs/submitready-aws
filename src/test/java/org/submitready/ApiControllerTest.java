@@ -73,9 +73,9 @@ class ApiControllerTest {
         mockMvc.perform(get("/index.html"))
             .andExpect(status().isOk())
             .andExpect(content().contentTypeCompatibleWith("text/html"))
-            .andExpect(content().string(containsString("Applicant pre-check")))
-            .andExpect(content().string(containsString("identity-file")))
-            .andExpect(content().string(containsString("Check readiness")));
+            .andExpect(content().string(containsString("Make your application ready")))
+            .andExpect(content().string(containsString("file-id")))
+            .andExpect(content().string(containsString("Run readiness check")));
         mockMvc.perform(get("/api/demo/fixed"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.application.name").exists());
