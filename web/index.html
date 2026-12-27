@@ -1,404 +1,113 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f3f6f1" />
-  <title>SubmitReady | Scholarship pre-check</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #18312b;
-      --muted: #62726b;
-      --line: #d7dfd8;
-      --paper: #ffffff;
-      --canvas: #f3f6f1;
-      --green: #176b4b;
-      --green-dark: #124b38;
-      --lime: #d7f16c;
-      --coral: #c74d35;
-      --warning: #91610a;
-      font-family: 'DM Sans', sans-serif;
-      color: var(--ink);
-      background: var(--canvas);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      background-color: var(--canvas);
-      background-image: repeating-linear-gradient(135deg, transparent 0 30px, rgba(23, 107, 75, .025) 30px 31px);
-    }
-    button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; }
-    .shell { max-width: 1320px; margin: 0 auto; padding: 26px 34px 54px; }
-    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-    .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 700; }
-    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; background: var(--green); color: white; font-size: 13px; }
-    .demo-label { color: var(--green-dark); font-size: 11px; font-weight: 700; text-transform: uppercase; }
-    .intro { display: flex; align-items: end; justify-content: space-between; gap: 32px; padding: 30px 0 26px; }
-    h1 { max-width: 700px; margin: 0; font: 42px/1.08 'DM Serif Display', Georgia, serif; }
-    .intro-copy { max-width: 410px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
-    .workspace { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, .75fr); align-items: start; gap: 30px; }
-    .form-panel { min-width: 0; }
-    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 14px; }
-    h2 { margin: 0; font-size: 19px; }
-    .section-note { color: var(--muted); font-size: 12px; }
-    .form-section { padding: 22px 0; border-top: 1px solid var(--line); }
-    .section-heading { display: flex; align-items: baseline; gap: 10px; margin-bottom: 17px; }
-    .section-number { color: var(--green); font-size: 11px; font-weight: 700; }
-    h3 { margin: 0; font-size: 15px; }
-    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 18px; }
-    .field { display: grid; gap: 7px; min-width: 0; }
-    .field.full { grid-column: 1 / -1; }
-    label, .field-label { color: #344a42; font-size: 12px; font-weight: 600; }
-    input[type="text"], input[type="date"], input[type="number"], select, textarea {
-      width: 100%; min-width: 0; border: 1px solid #c8d3ca; border-radius: 5px; padding: 11px 12px; background: var(--paper); color: var(--ink); outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(23, 107, 75, .12); }
-    textarea { min-height: 87px; resize: vertical; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .help { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
-    .document { display: grid; grid-template-columns: minmax(190px, .72fr) minmax(0, 1.28fr); align-items: start; gap: 16px; padding: 15px 0; border-top: 1px solid #e5ebe5; }
-    .document:first-of-type { border-top: 0; }
-    .document-title { margin: 0 0 5px; font-size: 13px; font-weight: 700; }
-    input[type="file"] { display: block; width: 100%; color: var(--muted); font-size: 11px; }
-    input[type="file"]::file-selector-button { margin-right: 8px; border: 1px solid var(--line); border-radius: 4px; padding: 7px 9px; background: #edf2ec; color: var(--ink); font: 600 11px 'DM Sans', sans-serif; cursor: pointer; }
-    .file-state { min-height: 14px; color: var(--green); font-size: 11px; overflow-wrap: anywhere; }
-    .privacy-note { margin: 5px 0 0; border-left: 3px solid #d5a345; padding: 9px 12px; background: #fff9e8; color: #66542f; font-size: 11px; line-height: 1.5; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 20px 0 0; border-top: 1px solid var(--line); }
-    .primary, .secondary, .text-button { min-height: 42px; border: 0; border-radius: 5px; padding: 0 15px; font-size: 12px; font-weight: 700; }
-    .primary { background: var(--green); color: white; }
-    .primary:hover { background: var(--green-dark); }
-    .primary:disabled { cursor: wait; opacity: .65; }
-    .secondary { border: 1px solid #bfcfc3; background: #e8efe8; color: var(--green-dark); }
-    .secondary:hover { background: #dbe8dc; }
-    .text-button { background: transparent; color: var(--muted); }
-    .report-panel { position: sticky; top: 18px; min-width: 0; border: 1px solid var(--line); border-radius: 7px; padding: 20px; background: var(--paper); }
-    .report-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
-    .report-top h2 { font-size: 16px; }
-    .report-empty { padding: 23px 0 5px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .summary { display: flex; align-items: center; gap: 14px; padding: 17px 0; border-bottom: 1px solid var(--line); }
-    .score { color: var(--green); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .status { font-size: 14px; font-weight: 700; }
-    .generated { margin-top: 4px; color: var(--muted); font-size: 10px; }
-    .check { padding: 13px 0; border-bottom: 1px solid #e9eee9; }
-    .check:last-child { border-bottom: 0; }
-    .check-row { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
-    .check-title { font-size: 12px; font-weight: 700; line-height: 1.4; }
-    .pill { flex: 0 0 auto; border-radius: 3px; padding: 4px 6px; font-size: 9px; font-weight: 700; }
-    .pass { background: #e2f3e6; color: #1b6938; }
-    .fail { background: #fce8e3; color: #a53b28; }
-    .warn { background: #fff2ce; color: var(--warning); }
-    .msg { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
-    .evidence { margin-top: 7px; border-radius: 3px; padding: 8px; background: #f2f5f1; color: #41564c; font: 10px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .network-error { border-left: 3px solid var(--coral); padding: 10px 12px; background: #fff1ed; color: #813320; font-size: 12px; line-height: 1.5; }
-    @media (max-width: 900px) {
-      .shell { padding: 20px 22px 40px; }
-      .intro { align-items: start; flex-direction: column; gap: 12px; }
-      .workspace { grid-template-columns: 1fr; }
-      .report-panel { position: static; }
-    }
-    @media (max-width: 560px) {
-      .shell { padding: 16px 16px 32px; }
-      .masthead { align-items: start; flex-direction: column; gap: 10px; }
-      h1 { font-size: 34px; }
-      .fields, .document { grid-template-columns: 1fr; }
-      .field.full { grid-column: auto; }
-      .actions { align-items: stretch; flex-direction: column; }
-      .actions button { width: 100%; }
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f6f2">
+<meta name="description" content="Prepare application packets with a clear, evidence-based readiness review."><title>SubmitReady — Prepare with confidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#172c27;--muted:#68766f;--line:#dce3dc;--paper:#fff;--canvas:#f5f6f2;--green:#176b4b;--dark:#105239;--soft:#eaf1e9;--red:#a94332;--amber:#8b620d;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--canvas)}
+*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a6c96e;outline-offset:2px}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.hidden{display:none!important}
+.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;text-decoration:none}.mark{width:34px;height:34px;border-radius:9px;background:var(--green);color:white;display:grid;place-items:center;font-size:12px}.nav{display:flex;align-items:center;gap:20px}.quiet{border:0;background:none;color:var(--muted);font-size:12px;font-weight:600}.btn{border:0;border-radius:5px;background:var(--green);color:#fff;padding:13px 18px;font-size:12px;font-weight:700}.btn:hover{background:var(--dark)}.outline{border:1px solid #cbd6cc;border-radius:5px;background:#fff;color:var(--dark);padding:11px 13px;font-size:11px;font-weight:700}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;padding:76px 0 82px}.eyebrow{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:var(--green);font-weight:700}.eyebrow:before{content:"";display:inline-block;width:18px;height:1px;background:var(--green);vertical-align:middle;margin-right:9px}h1{font:clamp(44px,5vw,64px)/1.03 'DM Serif Display',Georgia,serif;letter-spacing:-1px;margin:18px 0}.hero p{font-size:14px;line-height:1.8;color:var(--muted);max-width:480px}.hero-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:25px}.micro{font-size:10px;color:var(--muted)}.proof{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted);font-size:10px}.proof span:before{content:"✓";color:var(--green);margin-right:6px;font-weight:700}
+.preview{background:#edf0e9;border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 20px 45px #172c2710}.preview-head{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;padding:4px 2px 13px}.preview-card{background:white;border:1px solid #e2e8e1;border-radius:6px;padding:19px}.preview-title{font-size:13px;font-weight:700}.preview-sub{font-size:9px;color:var(--muted);margin:4px 0 15px}.preview-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.preview-field{border:1px solid #e4e9e3;border-radius:4px;padding:10px}.preview-field small{display:block;font-size:8px;color:var(--muted);margin-bottom:5px}.preview-field b{font-size:10px}.preview-docs{border-top:1px solid #edf0eb;margin-top:14px;padding-top:9px}.preview-doc{display:flex;justify-content:space-between;padding:7px 0;font-size:9px}.ok{color:var(--green);font-weight:700}.preview-report{background:#f3f7f1;border-radius:5px;padding:12px;margin-top:12px}.preview-report strong{font-size:10px}.score{float:right;color:var(--green);font-size:17px;font-weight:700}.meter{height:4px;background:#e0e9dd;margin:9px 0;border-radius:9px;overflow:hidden}.meter i{display:block;width:100%;height:100%;background:#4f916c;animation:fill 1s ease-out}@keyframes fill{from{width:10%}to{width:100%}}
+.section{border-top:1px solid var(--line);padding:58px 0}.section h2{font:34px 'DM Serif Display',Georgia,serif;margin:10px 0}.section-intro{max-width:610px;color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:25px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step,.check-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px}.step small{color:var(--green);font-weight:700;font-size:10px}.step h3{font-size:13px;margin:18px 0 7px}.step p,.check-card span{font-size:10px;line-height:1.7;color:var(--muted);margin:0}.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.check-card b{display:block;font-size:11px;margin-bottom:5px}.cta-band{background:#173e30;color:#fff;border-radius:8px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cta-band h2{font:30px 'DM Serif Display',Georgia,serif;margin:0 0 7px}.cta-band p{font-size:11px;color:#d6e3d9;margin:0}.cta-band .btn{background:#d9ed8c;color:#173e30;white-space:nowrap}.footer{padding:26px 0 34px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px}
+.app{min-height:100vh;background:#f4f6f2}.appbar{height:64px;background:#fff;border-bottom:1px solid var(--line)}.appbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}.appbar-right{display:flex;align-items:center;gap:13px}.local{font-size:9px;color:var(--green);border:1px solid #cdddcf;border-radius:20px;padding:6px 9px;font-weight:700}.local:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4b9565;margin-right:6px}.app-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-top:28px;padding-bottom:60px}.sidebar{padding-top:7px}.side-label{font-size:9px;color:#8b9790;letter-spacing:1px;font-weight:700;margin:0 0 10px 10px}.side-item{padding:11px;border-radius:4px;color:var(--muted);font-size:11px;font-weight:600}.side-item.active{background:#e7efe6;color:var(--green)}.side-note{border-top:1px solid var(--line);margin-top:20px;padding:15px 10px;color:var(--muted);font-size:9px;line-height:1.7}.main{min-width:0}.page-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:20px}.page-head h1{font:32px 'DM Serif Display',Georgia,serif;margin:0 0 5px}.page-head p{font-size:11px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:15px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:6px;min-width:0}.pad{padding:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9ede8;padding-bottom:13px}.panel-head h2{font-size:13px;margin:0}.muted{font-size:9px;color:var(--muted)}.block{padding:16px 0;border-bottom:1px solid #edf0eb}.block:last-child{border-bottom:0}.block-title{font-size:11px;font-weight:700;margin-bottom:12px}.block-title b{color:var(--green);margin-right:8px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px;min-width:0}.field.full{grid-column:1/-1}.field label,.doc-evidence label{font-size:9px;font-weight:700;color:#40554a}.field input,.field select,.doc-evidence textarea{width:100%;min-width:0;border:1px solid #d4ddd4;border-radius:4px;padding:9px;font-size:11px;color:var(--ink);background:white}.doc-row{display:grid;grid-template-columns:minmax(125px,.7fr) minmax(0,1.3fr);gap:12px;padding:12px 0;border-top:1px solid #edf0eb}.doc-name{font-size:10px;font-weight:700;margin:0 0 7px}.doc-upload{font-size:9px;width:100%;color:var(--muted)}.file-meta{font-size:9px;color:var(--green);margin-top:5px;overflow-wrap:anywhere}.doc-evidence{display:grid;gap:5px}.doc-evidence textarea{font:10px/1.5 ui-monospace,monospace;min-height:54px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #e9ede8;padding-top:14px}.actions button{font-size:9px;padding:10px 11px}.notice{margin-top:13px;background:#f8f4e9;border-left:3px solid #c7a34b;padding:9px 11px;font-size:9px;line-height:1.6;color:#65552f}.report{position:sticky;top:15px}.report-summary{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #e9ede8}.report-score{font-size:27px;font-weight:700;color:var(--green)}.report-status{font-size:11px;font-weight:700}.report-date{font-size:8px;color:var(--muted);margin-top:4px}.result{padding:11px 0;border-bottom:1px solid #edf0eb}.result-top{display:flex;justify-content:space-between;gap:8px}.result-title{font-size:9px;font-weight:700;line-height:1.5}.pill{font-size:8px;font-weight:700;padding:4px 6px;border-radius:3px;white-space:nowrap}.pass{background:#e5f2e6;color:#23643b}.fail{background:#fae9e5;color:#9d3e2d}.warn{background:#fff2d5;color:#805c0e}.result-message{font-size:9px;color:var(--muted);line-height:1.55;margin:5px 0 0}.evidence{font:8px/1.5 ui-monospace,monospace;background:#f3f5f1;padding:7px;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}.empty{font-size:10px;color:var(--muted);line-height:1.7;padding:16px 0}.simulate{width:100%;margin-top:13px}.simulate:disabled{opacity:.5;cursor:not-allowed}.simulate-note{font-size:8px;color:var(--muted);line-height:1.5;margin:8px 0 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173e30;color:white;border-radius:4px;padding:10px 14px;font-size:10px;z-index:9}.modal-backdrop{position:fixed;inset:0;background:#14251f77;display:grid;place-items:center;padding:20px;z-index:10}.modal{width:min(410px,100%);background:white;border-radius:7px;padding:24px}.modal h2{font:27px 'DM Serif Display',Georgia,serif;margin:0 0 9px}.modal p{font-size:11px;line-height:1.7;color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:35px}.preview{max-width:620px}.app-layout{grid-template-columns:1fr}.sidebar{display:none}.grid{grid-template-columns:1fr}.report{position:static}.checks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 30px)}.topbar{height:62px}.nav{gap:9px}.nav .quiet{font-size:10px}.nav .btn{padding:10px;font-size:10px}.hero{padding:44px 0 50px}h1{font-size:44px}.hero p{font-size:12px}.proof{gap:10px}.section{padding:43px 0}.section h2{font-size:29px}.steps{grid-template-columns:1fr}.checks{grid-template-columns:1fr 1fr}.cta-band{display:block;padding:23px}.cta-band .btn{margin-top:16px}.footer{display:block;line-height:2}.appbar .wrap{width:calc(100% - 26px)}.appbar-right{gap:7px}.local{font-size:8px}.app-layout{width:calc(100% - 26px);padding-top:20px}.page-head{display:block}.page-head h1{font-size:29px}.page-head .outline{margin-top:12px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.doc-row{grid-template-columns:1fr}.actions{display:grid;grid-template-columns:1fr 1fr}.actions button{width:100%}.pad{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <main class="shell">
-    <header class="masthead">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">SR</span> SubmitReady</div>
-      <div class="demo-label">Demo checks only · Not an official eligibility decision</div>
-    </header>
-
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Check your scholarship packet before you submit.</h1>
-      <p class="intro-copy">Enter your application details and compare them with your documents. SubmitReady flags missing items and mismatched evidence so you can review them before applying.</p>
-    </section>
-
-    <div class="workspace">
-      <form id="application-form" class="form-panel">
-        <div class="panel-heading">
-          <h2>Applicant pre-check</h2>
-          <span class="section-note">5 applicant fields + 3 documents checked</span>
-        </div>
-
-        <section class="form-section" aria-labelledby="applicant-heading">
-          <div class="section-heading"><span class="section-number">01</span><h3 id="applicant-heading">Applicant details</h3></div>
-          <div class="fields">
-            <div class="field full">
-              <label for="applicant-name">Full name as shown on identity proof</label>
-              <input id="applicant-name" name="name" type="text" autocomplete="name" placeholder="e.g. Asha Kumar" />
-            </div>
-            <div class="field">
-              <label for="date-of-birth">Date of birth</label>
-              <input id="date-of-birth" name="dateOfBirth" type="date" autocomplete="bday" />
-            </div>
-            <div class="field">
-              <label for="annual-income">Annual family income (INR)</label>
-              <input id="annual-income" name="annualIncome" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 250000" />
-            </div>
-            <div class="field">
-              <label for="domicile-state">Domicile state</label>
-              <select id="domicile-state" name="domicileState">
-                <option value="">Select a state</option>
-                <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option>
-                <option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option>
-                <option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option>
-                <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
-                <option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
-                <option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option>
-                <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option>
-                <option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="course">Course or program</label>
-              <input id="course" name="course" type="text" autocomplete="off" placeholder="e.g. B.Tech Computer Science" />
-            </div>
-          </div>
-        </section>
-
-        <section class="form-section" aria-labelledby="documents-heading">
-          <div class="section-heading"><span class="section-number">02</span><h3 id="documents-heading">Documents and evidence</h3></div>
-          <p class="help">Choose a PDF or TXT file to check its type and size. Enter the relevant text below so the checker can compare it with your application. TXT files can be read into the evidence field automatically.</p>
-
-          <div class="document">
-            <div>
-              <p class="document-title">Identity proof</p>
-              <input id="identity-file" type="file" accept="application/pdf,text/plain,.pdf,.txt" aria-label="Choose identity proof PDF or TXT" />
-              <p class="file-state" id="identity-file-state" aria-live="polite">No file selected</p>
-            </div>
-            <div class="field">
-              <label for="identity-text">Name and date of birth shown on the document</label>
-              <textarea id="identity-text" name="identityText" placeholder="Name: Asha Kumar&#10;Date of Birth: 2005-05-01"></textarea>
-            </div>
-          </div>
-
-          <div class="document">
-            <div>
-              <p class="document-title">Income certificate</p>
-              <input id="income-file" type="file" accept="application/pdf,text/plain,.pdf,.txt" aria-label="Choose income certificate PDF or TXT" />
-              <p class="file-state" id="income-file-state" aria-live="polite">No file selected</p>
-            </div>
-            <div class="field">
-              <label for="income-text">Annual income shown on the certificate</label>
-              <textarea id="income-text" name="incomeText" placeholder="Annual Income: INR 250000"></textarea>
-            </div>
-          </div>
-
-          <div class="document">
-            <div>
-              <p class="document-title">Domicile certificate</p>
-              <input id="domicile-file" type="file" accept="application/pdf,text/plain,.pdf,.txt" aria-label="Choose domicile certificate PDF or TXT" />
-              <p class="file-state" id="domicile-file-state" aria-live="polite">No file selected</p>
-            </div>
-            <div class="field">
-              <label for="domicile-text">Issue and expiry dates shown on the certificate</label>
-              <textarea id="domicile-text" name="domicileText" placeholder="Issued On: 2026-01-10&#10;Valid Until: 2026-12-31"></textarea>
-            </div>
-          </div>
-
-          <p class="privacy-note">Demo privacy: selected file bytes stay in your browser and are not uploaded or stored. Applicant details, file type/size, and evidence text are sent to this demo service for checking. Use sample data, not real personal documents.</p>
-        </section>
-
-        <div class="actions">
-          <button class="primary" id="run" type="submit">Check readiness</button>
-          <button class="secondary" id="fixed" type="button">Load ready sample</button>
-          <button class="secondary" id="broken" type="button">Load mismatch sample</button>
-          <button class="text-button" id="clear" type="reset">Clear form</button>
-        </div>
-      </form>
-
-      <aside class="report-panel" aria-labelledby="report-heading">
-        <div class="report-top">
-          <h2 id="report-heading">Readiness report</h2>
-          <span class="section-note" id="report-state">Awaiting details</span>
-        </div>
-        <div id="report" aria-live="polite" aria-atomic="false">
-          <p class="report-empty">Complete the applicant details and document evidence, then check readiness. Your results will appear here.</p>
-        </div>
-      </aside>
-    </div>
-  </main>
-
+<div id="landing">
+<header class="wrap topbar"><a class="brand" href="#"><span class="mark">SR</span> SubmitReady</a><nav class="nav"><button class="quiet" id="sign-in">Sign in</button><button class="btn" id="try-top">Try it now ↗</button></nav></header>
+<main>
+<section class="wrap hero">
+<div><div class="eyebrow">Application packet review</div><h1>Make your application ready before it leaves your hands.</h1><p>Bring your details and supporting documents together. SubmitReady checks for missing information, mismatched evidence and common document issues — before you submit.</p><div class="hero-actions"><button class="btn" id="try-hero">Try the interactive demo →</button><span class="micro">No account. No upload to a server.</span></div><div class="proof"><span>Start without signing up</span><span>Browser-based demo</span><span>Issue-by-issue report</span></div></div>
+<div class="preview"><div class="preview-head"><span>SUBMITREADY / WORKSPACE PREVIEW</span><span>DEMO DATA</span></div><div class="preview-card"><div class="preview-title">Application packet</div><div class="preview-sub">Undergraduate award · Draft review</div><div class="preview-fields"><div class="preview-field"><small>APPLICANT</small><b>Jordan Lee</b></div><div class="preview-field"><small>PROGRAM</small><b>Undergraduate award</b></div><div class="preview-field"><small>DATE OF BIRTH</small><b>12 May 2005</b></div><div class="preview-field"><small>ANNUAL INCOME</small><b>₹2,10,000</b></div></div><div class="preview-docs"><div class="preview-doc"><span>▤ &nbsp;Identity proof</span><span class="ok">Attached ✓</span></div><div class="preview-doc"><span>▤ &nbsp;Income certificate</span><span class="ok">Attached ✓</span></div><div class="preview-doc"><span>▤ &nbsp;Domicile certificate</span><span class="ok">Attached ✓</span></div></div><div class="preview-report"><strong>READINESS CHECK</strong><span class="score">8 / 8</span><div class="meter"><i></i></div><span class="micro">All synthetic demo checks passed</span></div></div></div>
+</section>
+<section class="section"><div class="wrap"><div class="eyebrow">A simple workflow</div><h2>One packet. A clearer picture.</h2><p class="section-intro">Use the workspace to organize a sample application, check its supporting evidence and understand what needs attention.</p><div class="steps"><article class="step"><small>01 / BUILD</small><h3>Add your application details</h3><p>Enter the key information the application asks for. Keep the details together instead of switching between documents and forms.</p></article><article class="step"><small>02 / REVIEW</small><h3>Attach and compare evidence</h3><p>Add PDF or TXT files, then provide relevant text for the local demo checker to compare with your application.</p></article><article class="step"><small>03 / IMPROVE</small><h3>Resolve issues before submission</h3><p>Review each check, correct mismatches and run the readiness review again. Submission is simulated in this demo.</p></article></div></div></section>
+<section class="section"><div class="wrap"><div class="eyebrow">What gets checked</div><h2>Eight transparent checks.</h2><p class="section-intro">The demo uses deterministic rules, not an AI-generated eligibility decision. Its sample policy is illustrative and is not an official scholarship rule.</p><div class="checks"><div class="check-card"><b>Required fields</b><span>Checks key applicant details are present.</span></div><div class="check-card"><b>Required documents</b><span>Checks the three sample documents are attached.</span></div><div class="check-card"><b>Name match</b><span>Compares applicant name with identity evidence.</span></div><div class="check-card"><b>Date of birth</b><span>Compares date entered with identity evidence.</span></div><div class="check-card"><b>Income match</b><span>Compares declared income with certificate evidence.</span></div><div class="check-card"><b>Certificate validity</b><span>Checks the sample certificate expiry date.</span></div><div class="check-card"><b>File constraints</b><span>Checks PDF/TXT type and a 5 MB size limit.</span></div><div class="check-card"><b>Demo policy</b><span>Applies a synthetic domicile rule.</span></div></div></div></section>
+<section class="wrap section"><div class="cta-band"><div><h2>Try the workspace, not just a product tour.</h2><p>Open the live demo and edit a sample packet yourself. No registration required.</p></div><button class="btn" id="try-bottom">Open the demo →</button></div></section>
+</main><footer class="wrap footer"><span>© 2026 SubmitReady</span><span>Demo only · Not affiliated with scholarship providers.</span></footer>
+</div>
+<div id="app" class="app hidden">
+<header class="appbar"><div class="wrap"><a class="brand" href="#" id="home"><span class="mark">SR</span> SubmitReady <span class="micro">/ DEMO WORKSPACE</span></a><div class="appbar-right"><span class="local">Saved in this browser</span><button class="quiet" id="exit">Exit demo</button></div></div></header>
+<div class="wrap app-layout"><aside class="sidebar"><p class="side-label">WORKSPACE</p><div class="side-item active">▦ &nbsp; Application packet</div><div class="side-item">◷ &nbsp; Readiness report</div><div class="side-note">This demo is stored in this browser only. It does not sync across devices or connect to a cloud account.</div></aside>
+<main class="main"><div class="page-head"><div><h1>Application packet</h1><p>Build a sample packet and check it before a simulated submission.</p></div><button class="outline" id="reset">Reset demo data</button></div>
+<div class="grid"><section class="panel"><div class="pad"><div class="panel-head"><h2>Packet details</h2><span class="muted">Autosaves locally</span></div>
+<form id="packet-form">
+<div class="block"><div class="block-title"><b>01</b> Applicant information</div><div class="fields">
+<div class="field full"><label for="name">Full name</label><input id="name" autocomplete="off" placeholder="Name as shown on identity proof"></div>
+<div class="field"><label for="dob">Date of birth</label><input id="dob" type="date"></div><div class="field"><label for="income">Annual family income (INR)</label><input id="income" type="number" min="0" step="1" placeholder="e.g. 210000"></div>
+<div class="field"><label for="state">Domicile state</label><select id="state"><option value="">Select a state</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select></div>
+<div class="field"><label for="course">Course or program</label><input id="course" placeholder="e.g. B.Tech Computer Science"></div></div></div>
+<div class="block"><div class="block-title"><b>02</b> Supporting documents</div><p class="muted">PDF or TXT · Maximum 5 MB each. Text is used only for local demo comparison.</p>
+<div class="doc-row"><div><p class="doc-name">Identity proof</p><input class="doc-upload" id="file-id" type="file" accept=".pdf,.txt,application/pdf,text/plain"><div class="file-meta" id="meta-id">No file selected</div></div><div class="doc-evidence"><label for="text-id">Relevant evidence text</label><textarea id="text-id" placeholder="Name: Jordan Lee&#10;Date of Birth: 2005-05-12"></textarea></div></div>
+<div class="doc-row"><div><p class="doc-name">Income certificate</p><input class="doc-upload" id="file-inc" type="file" accept=".pdf,.txt,application/pdf,text/plain"><div class="file-meta" id="meta-inc">No file selected</div></div><div class="doc-evidence"><label for="text-inc">Relevant evidence text</label><textarea id="text-inc" placeholder="Annual Income: INR 210000"></textarea></div></div>
+<div class="doc-row"><div><p class="doc-name">Domicile certificate</p><input class="doc-upload" id="file-dom" type="file" accept=".pdf,.txt,application/pdf,text/plain"><div class="file-meta" id="meta-dom">No file selected</div></div><div class="doc-evidence"><label for="text-dom">Relevant evidence text</label><textarea id="text-dom" placeholder="Issued On: 2026-01-10&#10;Valid Until: 2027-12-31"></textarea></div></div></div>
+<div class="actions"><button class="btn" id="run" type="submit">Run readiness check</button><button class="outline" type="button" id="ready">Load ready sample</button><button class="outline" type="button" id="issues">Load issue sample</button><button class="outline" type="reset" id="clear">Clear packet</button></div></form>
+<div class="notice">Demo privacy: form data and selected file bytes are stored in this browser's IndexedDB. Nothing in this workspace is sent to SubmitReady's server. Do not use real identity, financial or other sensitive documents in this prototype.</div></div></section>
+<aside class="panel report"><div class="pad"><div class="panel-head"><h2>Readiness report</h2><span class="muted" id="report-state">Not checked</span></div><div id="report"><div class="empty">Your report appears here after you run the eight checks. Load a sample packet to explore the workflow.</div></div><button class="btn simulate" id="simulate" disabled>Simulate submission</button><p class="simulate-note">This records a local demo event only. It does not submit an application to an institution or scholarship provider.</p></div></aside></div>
+</main></div></div>
+<div id="modal-root"></div><div id="toast-root" aria-live="polite"></div>
 <script>
-const form = document.querySelector('#application-form');
-const report = document.querySelector('#report');
-const reportState = document.querySelector('#report-state');
-const runButton = document.querySelector('#run');
-const documentFields = [
-  { key: 'identityProof', fileId: 'identity-file', textId: 'identity-text', stateId: 'identity-file-state' },
-  { key: 'incomeCertificate', fileId: 'income-file', textId: 'income-text', stateId: 'income-file-state' },
-  { key: 'domicileCertificate', fileId: 'domicile-file', textId: 'domicile-text', stateId: 'domicile-file-state' }
-];
-let samplePacket = null;
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>'"]/g, character => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-  }[character]));
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),landing=$('#landing'),app=$('#app'),form=$('#packet-form');
+const docs=[{key:'identityProof',file:'file-id',text:'text-id',meta:'meta-id'},{key:'incomeCertificate',file:'file-inc',text:'text-inc',meta:'meta-inc'},{key:'domicileCertificate',file:'file-dom',text:'text-dom',meta:'meta-dom'}];
+const DB='submitready-demo',STORE='workspace';let dbPromise=null,reportData=null,saveTimer=null;let files={};let simulatedAt=null;
+const readySample={application:{name:'Jordan Lee',dateOfBirth:'2005-05-12',annualIncome:210000,domicileState:'Andhra Pradesh',course:'B.Tech Computer Science'},documents:{identityProof:{contentType:'application/pdf',sizeBytes:74211,text:'Name: Jordan Lee\nDate of Birth: 2005-05-12\n'},incomeCertificate:{contentType:'application/pdf',sizeBytes:120411,text:'Name: Jordan Lee\nAnnual Income: INR 210000\n'},domicileCertificate:{contentType:'application/pdf',sizeBytes:100201,text:'Name: Jordan Lee\nIssued On: 2026-01-10\nValid Until: 2027-12-31\n'}}};
+const issueSample={application:{name:'Jordan Lee',dateOfBirth:'2005-05-12',annualIncome:180000,domicileState:'Andhra Pradesh',course:'B.Tech Computer Science'},documents:{identityProof:{contentType:'application/pdf',sizeBytes:74211,text:'Name: Jordan Li\nDate of Birth: 2005-05-12\n'},incomeCertificate:{contentType:'application/pdf',sizeBytes:120411,text:'Name: Jordan Lee\nAnnual Income: INR 210000\n'},domicileCertificate:{contentType:'application/pdf',sizeBytes:100201,text:'Name: Jordan Lee\nIssued On: 2025-01-10\nValid Until: 2025-12-31\n'}}};
+function escapeHtml(v){return String(v==null?'':v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function toast(message){$('#toast-root').innerHTML='<div class="toast">'+escapeHtml(message)+'</div>';setTimeout(()=>$('#toast-root').innerHTML='',2800);}
+function openDb(){if(!('indexedDB' in window))return Promise.reject(new Error('This browser does not support local demo storage. Use a current Chrome, Edge, Firefox or Safari browser.'));if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:'id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(new Error('Browser storage is unavailable. Check private browsing and storage permissions.'));r.onblocked=()=>reject(new Error('Another SubmitReady tab is blocking local storage. Close it and retry.'));});return dbPromise;}
+function getRecord(){return openDb().then(db=>new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readonly').objectStore(STORE).get('draft');r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(new Error('Could not read the local workspace.'));}));}
+function putRecord(record){return openDb().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(new Error('Browser storage is full or unavailable. Your latest changes may not have been saved.'));tx.onabort=()=>reject(new Error('Could not save this change in browser storage.'));}));}
+function clearRecords(){return openDb().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(new Error('Could not clear local demo data.'));}));}
+function showApp(){landing.classList.add('hidden');app.classList.remove('hidden');scrollTo(0,0);restore().catch(e=>toast(e.message));}
+function showLanding(){app.classList.add('hidden');landing.classList.remove('hidden');scrollTo(0,0);}
+function signIn(){const root=$('#modal-root');root.innerHTML='<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><h2>Account workspace</h2><p>Cloud accounts, cross-device sync and private document storage are not enabled in this release. The interactive demo is available now and stays in this browser.</p><div class="modal-actions"><button class="outline" id="modal-close">Close</button><button class="btn" id="modal-demo">Try the demo</button></div></section></div>';$('#modal-close').onclick=()=>root.innerHTML='';$('#modal-demo').onclick=()=>{root.innerHTML='';showApp();};}
+function fact(source,label){const safe=label.replace(/[.*+?^$|()[\]\\]/g,'\\$&');const m=String(source||'').match(new RegExp(safe+'\\s*[:\\-]\\s*([^\\n\\r]+)','i'));return m?m[1].trim():null;}
+function dateFact(source,label){const v=fact(source,label),m=v&&v.match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:null;}
+function incomeFact(source){let v=fact(source,'Annual Income');if(v===null){const m=String(source||'').match(/(?:INR|Rs\.?|₹)\s*([0-9][0-9,]*)/i);v=m?m[1]:null;}if(v===null)return null;const n=Number(v.replace(/[^0-9.-]/g,''));return Number.isFinite(n)?n:null;}
+function norm(v){return String(v||'').trim().toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ');}
+function makeResult(id,title,passed,message,evidence,severity){return{id:id,title:title,passed:passed,severity:passed?'success':(severity||'error'),message:message,evidence:evidence===undefined?null:evidence};}
+function validate(packet){
+const a=packet.application||{},d=packet.documents||{},r=[];
+const missing=['name','dateOfBirth','annualIncome','domicileState','course'].filter(k=>String(a[k]==null?'':a[k]).trim()==='');
+r.push(makeResult('required-fields','Required application fields',!missing.length,missing.length?'Missing: '+missing.join(', ')+'.':'All required fields are present.'));
+const missingDocs=['identityProof','incomeCertificate','domicileCertificate'].filter(k=>!d[k]);
+r.push(makeResult('required-documents','Required documents',!missingDocs.length,missingDocs.length?'Missing: '+missingDocs.join(', ')+'.':'All required documents are attached.'));
+const identity=String((d.identityProof||{}).text||''),nameEvidence=fact(identity,'Name'),name=String(a.name||''),namePass=!!name.trim()&&!!nameEvidence&&norm(name)===norm(nameEvidence);
+r.push(makeResult('name-match','Applicant name matches identity proof',namePass,namePass?'Name matches the evidence.':'Application: "'+(name||'not found')+'"; evidence: "'+(nameEvidence||'not found')+'".',nameEvidence?{field:name,evidence:nameEvidence}:null));
+const dobEvidence=dateFact(identity,'Date of Birth'),dob=String(a.dateOfBirth||''),dobPass=!!dob&&!!dobEvidence&&dob===dobEvidence;
+r.push(makeResult('dob-match','Date of birth matches identity proof',dobPass,dobPass?'Date of birth matches the evidence.':'Application: "'+(dob||'not found')+'"; evidence: "'+(dobEvidence||'not found')+'".',dobEvidence?{field:dob,evidence:dobEvidence}:null));
+const incomeEvidence=incomeFact((d.incomeCertificate||{}).text||''),income=Number(a.annualIncome),incomeValid=String(a.annualIncome==null?'':a.annualIncome).trim()!==''&&Number.isFinite(income),incomePass=incomeValid&&incomeEvidence!==null&&income===incomeEvidence,fmt=n=>new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(n);
+r.push(makeResult('income-match','Annual income matches income certificate',incomePass,incomePass?'Income matches the evidence.':'Application: '+(incomeValid?'₹'+fmt(income):'missing')+'; evidence: '+(incomeEvidence===null?'not found':'₹'+fmt(incomeEvidence))+'.',incomeEvidence===null?null:{field:incomeValid?income:null,evidence:incomeEvidence}));
+const domText=(d.domicileCertificate||{}).text||'',issued=dateFact(domText,'Issued On'),validUntil=dateFact(domText,'Valid Until'),now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),valid=!!validUntil&&validUntil>=today;
+r.push(makeResult('certificate-validity','Domicile certificate is valid',valid,valid?'Valid through '+validUntil+'.':'Certificate validity ended on '+(validUntil||'not found')+'.',{issuedOn:issued,validUntil:validUntil,checkedOn:today},'warning'));
+const invalid=[];Object.keys(d).forEach(k=>{const doc=d[k];if(!doc)return;const type=doc.contentType||'',size=Number(doc.sizeBytes)||0;if(!['application/pdf','text/plain'].includes(type)||size>5000000)invalid.push({key:k,contentType:type||null,sizeBytes:doc.sizeBytes==null?null:doc.sizeBytes});});
+r.push(makeResult('file-constraints','File type and size constraints',!invalid.length,invalid.length?'Invalid attachments: '+invalid.map(x=>x.key).join(', ')+'.':'All attached files meet the demo constraints (PDF/TXT, ≤5 MB).',invalid.length?invalid:null));
+const domicile=String(a.domicileState||''),policy=domicile==='Andhra Pradesh';
+r.push(makeResult('eligibility-policy','Demo scholarship policy check',policy,policy?'Policy permits this application for the demo scheme.':'Policy denies domicile "'+(domicile||'not provided')+'" for the demo scheme.',{rule:'domicileState == "Andhra Pradesh"',policySource:'Synthetic demo rule'}));
+const passed=r.filter(x=>x.passed).length;return{ready:passed===r.length,passedCount:passed,totalChecks:r.length,results:r,generatedAt:new Date().toISOString()};
 }
-
-function updateFileStates() {
-  for (const documentField of documentFields) {
-    const file = document.querySelector(`#${documentField.fileId}`).files[0];
-    const state = document.querySelector(`#${documentField.stateId}`);
-    const sample = samplePacket?.documents?.[documentField.key];
-    state.textContent = file
-      ? `${file.name} · ${(file.size / 1024).toFixed(1)} KB`
-      : sample ? `Sample metadata only · ${sample.contentType}, ${sample.sizeBytes} bytes`
-        : 'No file selected';
-  }
-}
-
-function clearSampleMode() {
-  if (samplePacket) {
-    samplePacket = null;
-    updateFileStates();
-  }
-}
-
-function buildPacket() {
-  const values = new FormData(form);
-  const income = values.get('annualIncome');
-  const packet = {
-    application: {
-      name: String(values.get('name') || '').trim(),
-      dateOfBirth: values.get('dateOfBirth') || '',
-      annualIncome: income === '' ? '' : Number(income),
-      domicileState: values.get('domicileState') || '',
-      course: String(values.get('course') || '').trim()
-    },
-    documents: {}
-  };
-
-  for (const documentField of documentFields) {
-    const file = document.querySelector(`#${documentField.fileId}`).files[0];
-    const evidenceText = document.querySelector(`#${documentField.textId}`).value.trim();
-    const sample = samplePacket?.documents?.[documentField.key];
-    if (file) {
-      packet.documents[documentField.key] = {
-        contentType: file.type || 'application/octet-stream',
-        sizeBytes: file.size,
-        text: evidenceText
-      };
-    } else if (sample) {
-      packet.documents[documentField.key] = {
-        contentType: sample.contentType,
-        sizeBytes: sample.sizeBytes,
-        text: evidenceText
-      };
-    }
-  }
-  return packet;
-}
-
-function renderReport(data) {
-  report.innerHTML = `
-    <div class="summary">
-      <div class="score">${data.passedCount}/${data.totalChecks}</div>
-      <div>
-        <div class="status">${data.ready ? 'READY TO SUBMIT' : 'FIXES REQUIRED'}</div>
-        <div class="generated">Checked ${new Date(data.generatedAt).toLocaleTimeString()}</div>
-      </div>
-    </div>
-    ${data.results.map(result => `
-      <section class="check">
-        <div class="check-row">
-          <div class="check-title">${escapeHtml(result.title)}</div>
-          <span class="pill ${result.passed ? 'pass' : result.severity === 'warning' ? 'warn' : 'fail'}">${result.passed ? 'PASS' : result.severity === 'warning' ? 'REVIEW' : 'FIX'}</span>
-        </div>
-        <p class="msg">${escapeHtml(result.message)}</p>
-        ${result.evidence ? `<div class="evidence">${escapeHtml(JSON.stringify(result.evidence, null, 2))}</div>` : ''}
-      </section>
-    `).join('')}
-    <p class="help">A passing report only reflects these demo checks. Confirm all official requirements with the scholarship provider.</p>
-  `;
-}
-
-async function checkReadiness() {
-  runButton.disabled = true;
-  runButton.textContent = 'Checking…';
-  reportState.textContent = 'Checking';
-  try {
-    const response = await fetch('/api/validate', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(buildPacket())
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Readiness check failed.');
-    renderReport(data);
-    reportState.textContent = 'Complete';
-  } catch (error) {
-    report.innerHTML = `<div class="network-error">${escapeHtml(error.message)}</div>`;
-    reportState.textContent = 'Unavailable';
-  } finally {
-    runButton.disabled = false;
-    runButton.textContent = 'Check readiness';
-  }
-}
-
-async function loadDemo(kind) {
-  reportState.textContent = 'Loading sample';
-  try {
-    const response = await fetch(`/api/demo/${kind}`);
-    if (!response.ok) throw new Error('Could not load the sample packet.');
-    samplePacket = await response.json();
-    const application = samplePacket.application;
-    form.elements.name.value = application.name || '';
-    form.elements.dateOfBirth.value = application.dateOfBirth || '';
-    form.elements.annualIncome.value = application.annualIncome ?? '';
-    form.elements.domicileState.value = application.domicileState || '';
-    form.elements.course.value = application.course || '';
-    documentFields.forEach(documentField => {
-      document.querySelector(`#${documentField.fileId}`).value = '';
-      document.querySelector(`#${documentField.textId}`).value = samplePacket.documents?.[documentField.key]?.text || '';
-    });
-    updateFileStates();
-    await checkReadiness();
-  } catch (error) {
-    report.innerHTML = `<div class="network-error">${escapeHtml(error.message)}</div>`;
-    reportState.textContent = 'Unavailable';
-  }
-}
-
-form.addEventListener('input', clearSampleMode);
-form.addEventListener('change', clearSampleMode);
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  checkReadiness();
-});
-form.addEventListener('reset', () => {
-  samplePacket = null;
-  report.innerHTML = '<p class="report-empty">Complete the applicant details and document evidence, then check readiness. Your results will appear here.</p>';
-  reportState.textContent = 'Awaiting details';
-  queueMicrotask(updateFileStates);
-});
-
-documentFields.forEach(documentField => {
-  document.querySelector(`#${documentField.fileId}`).addEventListener('change', async event => {
-    const file = event.target.files[0];
-    if (!file) return updateFileStates();
-    const textField = document.querySelector(`#${documentField.textId}`);
-    if (file.type === 'text/plain' && !textField.value.trim()) {
-      try { textField.value = await file.text(); } catch { textField.value = ''; }
-    }
-    updateFileStates();
-  });
-});
-
-document.querySelector('#fixed').addEventListener('click', () => loadDemo('fixed'));
-document.querySelector('#broken').addEventListener('click', () => loadDemo('broken'));
+function buildPacket(){const income=$('#income').value,p={application:{name:$('#name').value.trim(),dateOfBirth:$('#dob').value,annualIncome:income===''?'':Number(income),domicileState:$('#state').value,course:$('#course').value.trim()},documents:{}};docs.forEach(x=>{const f=$('#'+x.file).files[0],old=files[x.key],text=$('#'+x.text).value.trim();if(f)p.documents[x.key]={contentType:f.type||typeFromName(f.name),sizeBytes:f.size,text:text};else if(old)p.documents[x.key]={contentType:old.contentType,sizeBytes:old.sizeBytes,text:text};});return p;}
+function typeFromName(name){return/\.pdf$/i.test(name)?'application/pdf':/\.txt$/i.test(name)?'text/plain':'application/octet-stream';}
+async function persist(){const packet=buildPacket(),storedFiles={};docs.forEach(x=>{const f=$('#'+x.file).files[0];if(f)storedFiles[x.key]={name:f.name,contentType:f.type||typeFromName(f.name),sizeBytes:f.size,blob:f};else if(files[x.key])storedFiles[x.key]=files[x.key];});await putRecord({id:'draft',packet:packet,files:storedFiles,report:reportData,updatedAt:new Date().toISOString(),simulation:simulatedAt});}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>persist().then(()=>toast('Saved in this browser')).catch(e=>toast(e.message)),500);}
+function setForm(packet,storedFiles){const a=packet.application||{},d=packet.documents||{};$('#name').value=a.name||'';$('#dob').value=a.dateOfBirth||'';$('#income').value=a.annualIncome==null?'':a.annualIncome;$('#state').value=a.domicileState||'';$('#course').value=a.course||'';files=storedFiles||{};docs.forEach(x=>{$('#'+x.file).value='';$('#'+x.text).value=d[x.key]&&d[x.key].text||'';const f=files[x.key];$('#'+x.meta).textContent=f?f.name+' · '+Math.round(f.sizeBytes/1024)+' KB':'No file selected';});}
+function render(data){reportData=data;$('#report-state').textContent='Completed';$('#report').innerHTML='<div class="report-summary"><div class="report-score">'+data.passedCount+'/'+data.totalChecks+'</div><div><div class="report-status">'+(data.ready?'READY FOR DEMO':'ACTION REQUIRED')+'</div><div class="report-date">Checked '+new Date(data.generatedAt).toLocaleString()+'</div></div></div>'+data.results.map(x=>'<div class="result"><div class="result-top"><span class="result-title">'+escapeHtml(x.title)+'</span><span class="pill '+(x.passed?'pass':x.severity==='warning'?'warn':'fail')+'">'+(x.passed?'PASS':x.severity==='warning'?'REVIEW':'FIX')+'</span></div><p class="result-message">'+escapeHtml(x.message)+'</p>'+(x.evidence?'<div class="evidence">'+escapeHtml(JSON.stringify(x.evidence,null,2))+'</div>':'')+'</div>').join('')+'<p class="simulate-note">Passing means only that these eight synthetic demo checks passed. It is not an official eligibility decision.</p>';$('#simulate').disabled=!data.ready;}
+async function restore(){const rec=await getRecord();if(!rec){setForm({application:{},documents:{}},{});return;}setForm(rec.packet||{application:{},documents:{}},rec.files||{});simulatedAt=rec.simulation||null;if(rec.report)render(rec.report);}
+async function runCheck(){const button=$('#run');button.disabled=true;button.textContent='Checking…';$('#report-state').textContent='Checking';try{render(validate(buildPacket()));await persist();toast('Readiness report saved locally');}catch(e){$('#report-state').textContent='Storage error';toast(e.message);}finally{button.disabled=false;button.textContent='Run readiness check';}}
+async function loadSample(sample){setForm(sample,{});docs.forEach(x=>{const d=sample.documents[x.key];files[x.key]={name:'sample-'+x.key+'.pdf',contentType:d.contentType,sizeBytes:d.sizeBytes,blob:null};$('#'+x.meta).textContent='Sample attachment · '+d.contentType+' · '+d.sizeBytes+' bytes';});render(validate(sample));try{await persist();toast('Sample loaded and saved locally');}catch(e){toast(e.message);}}
+async function resetDemo(){if(!confirm('Clear this browser’s SubmitReady demo packet, report and selected files? This cannot be undone.'))return;try{await clearRecords();files={};simulatedAt=null;reportData=null;form.reset();setForm({application:{},documents:{}},{});$('#report').innerHTML='<div class="empty">Your report appears here after you run the eight checks.</div>';$('#report-state').textContent='Not checked';$('#simulate').disabled=true;toast('Local demo data cleared');}catch(e){toast(e.message);}}
+$('#try-top').onclick=showApp;$('#try-hero').onclick=showApp;$('#try-bottom').onclick=showApp;$('#sign-in').onclick=signIn;$('#exit').onclick=showLanding;$('#home').onclick=e=>{e.preventDefault();showLanding();};
+form.onsubmit=e=>{e.preventDefault();runCheck();};form.oninput=()=>{reportData=null;$('#simulate').disabled=true;scheduleSave();};
+form.onchange=e=>{const doc=docs.find(x=>x.file===e.target.id);if(doc){const f=e.target.files[0];if(!f){delete files[doc.key];$('#'+doc.meta).textContent='No file selected';scheduleSave();return;}if(f.size>5000000){toast('This file exceeds the 5 MB demo limit.');e.target.value='';return;}const type=f.type||typeFromName(f.name);if(!['application/pdf','text/plain'].includes(type)){toast('Only PDF and TXT files are supported.');e.target.value='';return;}files[doc.key]={name:f.name,contentType:type,sizeBytes:f.size,blob:f};$('#'+doc.meta).textContent=f.name+' · '+Math.round(f.size/1024)+' KB';if(type==='text/plain'&&!$('#'+doc.text).value.trim())f.text().then(t=>{$('#'+doc.text).value=t;scheduleSave();});}reportData=null;$('#simulate').disabled=true;scheduleSave();};
+$('#ready').onclick=()=>loadSample(readySample);$('#issues').onclick=()=>loadSample(issueSample);$('#reset').onclick=resetDemo;
+$('#clear').onclick=()=>{files={};reportData=null;$('#report').innerHTML='<div class="empty">Packet cleared. Add details and run the checks again.</div>';$('#report-state').textContent='Not checked';$('#simulate').disabled=true;setTimeout(()=>persist().catch(e=>toast(e.message)),0);};
+$('#simulate').onclick=async()=>{if(!reportData||!reportData.ready)return;simulatedAt=new Date().toISOString();try{await persist();$('#simulate').textContent='Simulation recorded';$('#simulate').disabled=true;toast('Demo submission simulated. Nothing was sent to an institution.');}catch(e){toast(e.message);}};
+})();
 </script>
-</body>
-</html>
+</body></html>
