@@ -7,8 +7,8 @@ SubmitReady is a demo-first application packet readiness workspace. Visitors can
 ### Interactive demo (available)
 
 - The primary landing-page action opens the workspace without registration.
-- Validation runs in the browser. The demo does not call the Spring Boot API.
-- Packet details, reports, and selected file blobs are stored in browser IndexedDB. No packet or document is uploaded by the demo UI.
+- Your edited packet is validated in the browser and stays in IndexedDB. The frontend separately checks backend health and can validate the built-in synthetic sample through the Spring Boot API.
+- Packet details, reports, and selected file blobs are stored in browser IndexedDB. The backend integration sends only the built-in synthetic sample when you explicitly select **Verify backend with synthetic sample**; it never sends your edited packet or uploaded files.
 - Demo data is scoped to the current browser profile and device. It does not sync across devices.
 - **Reset demo data** clears the local workspace.
 - Submission is a local simulation. It does not contact a scholarship provider or submit an application.
@@ -48,12 +48,10 @@ These API routes remain for backend validation and integration testing. The publ
 
 ## Deployment
 
-### Frontend on Vercel
+- **Frontend:** https://chandanlabs.github.io/submitready-aws/ (GitHub Pages; static files in `web/`).
+- **Backend:** https://submitready-8i34.onrender.com (Render Spring Boot API).
+- **Health endpoint:** https://submitready-8i34.onrender.com/api/health.
+- GitHub Actions deploys `web/` on pushes to `main` that change frontend files. Enable GitHub Pages once in repository Settings → Pages → Build and deployment → Source → **GitHub Actions**, then run the workflow.
+- The Render API allows browser requests from the GitHub Pages origin. The free instance may spin down while idle.
 
-Import this repository into Vercel and set the project Root Directory to `web`. Use the Other framework preset; the site is static HTML/CSS/JavaScript and requires no build command. The demo does not need an API URL.
-
-### Backend on Render
-
-The repository includes a Dockerfile and `render.yaml` for the stateless Spring Boot API. Create a Blueprint instance in Render and connect this repository. The free instance may spin down while idle.
-
-The frontend and backend are deployable separately, but the account-backed product is not complete. Before enabling accounts, implement authentication, authorization and per-user data isolation, PostgreSQL persistence, private object storage with signed access, file validation, deletion/retention controls, and a privacy review.
+The frontend and backend are connected for backend health checks and explicit validation of the synthetic fixed sample. User-entered packet data remains local. The account-backed product is not complete. Before enabling accounts, implement authentication, authorization and per-user data isolation, PostgreSQL persistence, private object storage with signed access, file validation, deletion/retention controls, and a privacy review.
