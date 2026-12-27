@@ -12,15 +12,16 @@ flowchart LR
   Workspace -. no packet or file upload .-> API[Spring Boot API]
   API --> JavaValidator[Java deterministic validator]
   Render[Render] --> API
-  Vercel[Vercel static hosting] --> Landing
+  Pages[GitHub Pages] --> Landing
+  Workspace -->|synthetic sample only| API
 ```
 
-- The public landing page and interactive workspace are static assets in `web/`; deploy that directory as the Vercel project root.
-- The no-login demo validates in the browser. It does not call the Spring Boot API.
-- IndexedDB stores the demo packet, report, and selected file blobs locally. The demo does not silently fall back to server storage.
+- The public landing page and interactive workspace are static assets in `web/`; GitHub Actions deploys this directory to GitHub Pages.
+- The no-login demo validates each user-edited packet in the browser. The frontend calls `/api/health` to show backend availability and can request the synthetic fixed fixture from `/api/demo/fixed` and submit that fixture to `/api/validate` for a backend integration check.
+- IndexedDB stores the demo packet, report, and selected file blobs locally. User-entered packets and uploaded files are never sent to the API; only the built-in synthetic fixture is sent when the user explicitly requests the backend sample check.
 - The demo is scoped to one browser profile/device. Reset clears the local workspace.
 - Submission is a local simulation and never contacts an institution.
-- The Java API remains stateless and is deployed independently on Render. It exposes `/api/validate`, synthetic sample routes, and `/api/health`.
+- The Java API remains stateless and is deployed independently on Render. It exposes `/api/validate`, synthetic sample routes, and `/api/health`, with CORS restricted to `https://chandanlabs.github.io`.
 
 ## Validation rules
 
