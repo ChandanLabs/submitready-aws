@@ -17,8 +17,8 @@ flowchart LR
 ```
 
 - The public landing page and interactive workspace are static assets in `web/`; GitHub Actions deploys this directory to GitHub Pages.
-- The no-login demo validates each user-edited packet in the browser. The frontend calls `/api/health` to show backend availability and can request the synthetic fixed fixture from `/api/demo/fixed` and submit that fixture to `/api/validate` for a backend integration check.
-- IndexedDB stores the demo packet, report, and selected file blobs locally. User-entered packets and uploaded files are never sent to the API; only the built-in synthetic fixture is sent when the user explicitly requests the backend sample check.
+- The no-login demo validates each user-edited packet in the browser. The CSSS pre-screen also runs locally with the same PASS/FAIL/REVIEW semantics as the Java `CSSSEligibilityService`; no applicant declarations are sent to the API. TXT extraction is browser-local. PDF text extraction can use the Java API when explicitly requested. The frontend calls `/api/health` to show backend availability and can request the synthetic fixed fixture from `/api/demo/fixed` and submit that fixture to `/api/validate` for a backend integration check.
+- IndexedDB stores the demo packet, report, and selected file blobs locally. User-entered packets and packet uploads are never sent to the API. The explicit backend sample check sends only the built-in synthetic fixture. The separate PDF extraction action sends only the selected PDF for in-memory extraction; it is not persisted by the API.
 - The demo is scoped to one browser profile/device. Reset clears the local workspace.
 - Submission is a local simulation and never contacts an institution.
 - The Java API remains stateless and is deployed independently on Render. It exposes `/api/validate`, synthetic sample routes, and `/api/health`, with CORS restricted to `https://chandanlabs.github.io`.
