@@ -88,6 +88,18 @@ h1{font:clamp(48px,5.25vw,72px)/1.01 "DM Serif Display",Georgia,serif;letter-spa
 @media(max-width:1050px){.hero{grid-template-columns:1fr;gap:38px;min-height:0}.story-stage{max-width:720px;width:100%;justify-self:center}.hero>div:first-child{max-width:720px}}
 @media(max-width:700px){.wrap{width:calc(100% - 32px)}.hero{padding:56px 0 62px}.story-stage{min-height:410px}.story-canvas{height:300px}.story-doc{width:122px;height:100px;padding:10px}.doc-one{left:3%;top:14%}.doc-two{right:3%;bottom:15%}.story-core{width:160px;padding:15px 11px}.story-alert{bottom:7%;}.story-check{padding:7px 9px}.story-check b,.story-alert b{font-size:8px}.story-bottom{gap:14px;font-size:7px}.story-disclaimer{font-size:6px;top:56px;right:7px}.section{padding:54px 0}.section h2{font-size:32px}.cta-band{padding:27px}.app-layout{grid-template-columns:1fr;gap:0;padding-top:22px}.sidebar{display:none}}
 @media(prefers-reduced-motion:reduce){.story-doc,.story-check,.story-alert,.story-caption b,.scan-track i{animation:none!important}.story-check{opacity:1}.story-alert{opacity:1}.story-caption .caption-a{display:inline;opacity:1}}
+
+.story-step{border:0;background:transparent;color:#74827b;font:700 8px "DM Sans",sans-serif;letter-spacing:1.1px;padding:8px 10px;border-radius:5px;transition:background .2s,color .2s}
+.story-step:hover,.story-step.active{background:#dce9df;color:#176b58}
+.story-stage[data-step="collect"] .story-core{border-color:#a9c8b4}
+.story-stage[data-step="verify"] .story-core{border-color:#82b7a0;box-shadow:0 18px 40px #1d3c3025}
+.story-stage[data-step="resolve"] .story-alert{opacity:1;transform:translate(-50%,0)}
+.story-stage[data-step="resolve"] .story-core{border-color:#d7b978}
+.story-stage[data-step="collect"] .story-check,.story-stage[data-step="collect"] .story-alert{opacity:0}
+.story-stage[data-step="verify"] .story-check{opacity:1;transform:translateY(0)}
+.story-stage[data-step="verify"] .story-alert{opacity:0}
+.story-stage[data-step="resolve"] .story-check{opacity:.45}
+@media(max-width:700px){.story-step{font-size:7px;padding:7px 4px;letter-spacing:.6px}}
 </style>
 </head>
 <body>
@@ -106,9 +118,9 @@ h1{font:clamp(48px,5.25vw,72px)/1.01 "DM Serif Display",Georgia,serif;letter-spa
   <div class="story-check check-one"><span>✓</span><div><b>Identity details</b><small>Consistent across files</small></div></div>
   <div class="story-check check-two"><span>✓</span><div><b>Income evidence</b><small>Document attached</small></div></div>
   <div class="story-alert"><span>!</span><div><b>One item needs review</b><small>Example discrepancy detected</small></div></div>
-  <div class="story-caption"><b class="caption-a">Bring your documents together.</b><b class="caption-b">Check details across evidence.</b><b class="caption-c">Know what needs attention.</b></div>
+  <div class="story-caption" id="story-caption-text" aria-live="polite">Bring your documents together.</div>
  </div>
- <div class="story-bottom"><span>01 &nbsp; COLLECT</span><span>02 &nbsp; VERIFY</span><span>03 &nbsp; RESOLVE</span></div>
+ <div class="story-bottom" aria-label="Product walkthrough steps"><button class="story-step active" type="button" data-story-step="collect" aria-pressed="true">01 &nbsp; COLLECT</button><button class="story-step" type="button" data-story-step="verify" aria-pressed="false">02 &nbsp; VERIFY</button><button class="story-step" type="button" data-story-step="resolve" aria-pressed="false">03 &nbsp; RESOLVE</button></div>
  <p class="story-disclaimer">A visual product illustration — not a live scan or a real applicant record.</p>
 </div>
 </section>
@@ -244,6 +256,25 @@ csssTypeChanged();
 $('#ready').onclick=()=>loadSample(readySample);$('#issues').onclick=()=>loadSample(issueSample);$('#backend-check').onclick=verifyBackendSample;$('#reset').onclick=resetDemo;
 $('#clear').onclick=()=>{files={};reportData=null;$('#report').innerHTML='<div class="empty">Packet cleared. Add details and run the checks again.</div>';$('#report-state').textContent='Not checked';$('#simulate').disabled=true;setTimeout(()=>persist().catch(e=>toast(e.message)),0);};
 $('#simulate').onclick=async()=>{if(!reportData||!reportData.ready)return;simulatedAt=new Date().toISOString();try{await persist();$('#simulate').textContent='Simulation recorded';$('#simulate').disabled=true;toast('Demo submission simulated. Nothing was sent to an institution.');}catch(e){toast(e.message);}};
+
+const storySteps={
+ collect:{title:'Collecting packet',detail:'Bring application details and supporting documents together.',caption:'Step 1 · Add the information and evidence required for your application.'},
+ verify:{title:'Checking consistency',detail:'Compare names, dates and amounts across evidence.',caption:'Step 2 · Run deterministic checks to find missing or mismatched information.'},
+ resolve:{title:'Reviewing findings',detail:'Understand what needs attention before submission.',caption:'Step 3 · Correct issues, run the checks again and simulate a ready packet.'}
+};
+document.querySelectorAll('[data-story-step]').forEach(button=>button.addEventListener('click',()=>{
+ const step=button.dataset.storyStep,stage=document.querySelector('.story-stage'),copy=storySteps[step];
+ if(!copy)return;
+ stage.dataset.step=step;
+ stage.querySelector('.story-core>b').textContent=copy.title;
+ stage.querySelector('.story-core>small').textContent=copy.detail;
+ $('#story-caption-text').textContent=copy.caption;
+ document.querySelectorAll('[data-story-step]').forEach(item=>{
+  const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));
+ });
+}));
+document.querySelector('.story-stage').dataset.step='collect';
+
 })();
 </script>
 </body></html>
