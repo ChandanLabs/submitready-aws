@@ -1,0 +1,64 @@
+name: Build and publish SubmitReady release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Test and package SubmitReady
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Verify and package Java backend
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: Assemble release packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p release-assets/demo
+          cp -R web/. release-assets/demo/
+          cat > release-assets/demo/README-DEMO.txt <<'EOF'
+          SubmitReady Demo
+          Open index.html in a modern browser or deploy this folder to a static host.
+          Demo packet data is stored locally in the browser. Submission is simulated.
+          Do not use real identity, financial, or other sensitive documents.
+          EOF
+          cp "target/submitready-0.1.0.jar" "release-assets/SubmitReady-backend-v${VERSION}.jar"
+          cp README.md release-assets/README.md
+          cp -R docs release-assets/docs 2>/dev/null || true
+          cd release-assets
+          zip -qr "SubmitReady-demo-v${VERSION}.zip" demo
+          cd ..
+          git archive --format=zip --output="release-assets/SubmitReady-source-v${VERSION}.zip" HEAD
+          cd release-assets
+          sha256sum SubmitReady-demo-v${VERSION}.zip "SubmitReady-backend-v${VERSION}.jar" "SubmitReady-source-v${VERSION}.zip" > SHA256SUMS.txt
+          ls -lh
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SubmitReady ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            release-assets/SubmitReady-demo-v*.zip
+            release-assets/SubmitReady-backend-v*.jar
+            release-assets/SubmitReady-source-v*.zip
+            release-assets/SHA256SUMS.txt
